@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurante Sanalta</title>
+<style>
+body{margin:0;font-family:Arial;background:#0f0f0f;color:#fff}
+header{background:#c62828;padding:18px;text-align:center;font-size:24px}
+section{padding:18px;max-width:900px;margin:auto}
+h2{font-size:20px;margin-bottom:10px}
+
+/* SLIDER DOBLE */
+.slider{position:relative;overflow:hidden;height:360px}
+.slides{display:flex;width:300%;transition:transform .5s ease}
+.slides img{width:100%;height:360px;object-fit:cover}
+
+/* CARDS GRANDES (DOBLE) */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#1c1c1c;border-radius:10px;overflow:hidden;display:flex;align-items:center}
+.card img{width:220px;height:180px;object-fit:cover}
+.card-content{padding:12px;font-size:15px;width:100%;display:flex;justify-content:space-between}
+
+/* LOGIN */
+.admin-login,.admin{background:#1c1c1c;padding:12px;border-radius:8px;margin-top:10px}
+.admin{display:none}
+input{width:100%;padding:10px;margin-top:6px;border:none;border-radius:6px}
+button{width:100%;padding:10px;margin-top:6px;border:none;border-radius:6px;background:#ff3d00;color:#fff}
+
+.menu-dia-box{background:#1c1c1c;padding:12px;border-radius:8px}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .card{flex-direction:column}
+  .card img{width:100%;height:200px}
+}
+
+</style>
+</head>
+<body>
+
+<header>🔥 RESTAURANTE SANALTA</header>
+
+<div class="slider">
+  <div class="slides" id="slides">
+    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+    <img src="https://images.unsplash.com/photo-1558030006-450675393462">
+    <img src="https://images.unsplash.com/photo-1604908812267-61c7c4e59c53">
+  </div>
+</div>
+
+<section>
+<h2>📅 Carta del Día</h2>
+<div class="menu-dia-box"><ul id="menu-dia"></ul></div>
+</section>
+
+<section>
+<h2>🔐 Admin</h2>
+<div class="admin-login">
+<input type="password" id="password" placeholder="Clave">
+<button onclick="verificarClave()">Entrar</button>
+</div>
+<div class="admin" id="panel-admin">
+<input type="text" id="input-menu" placeholder="Nuevo plato">
+<button onclick="agregarPlato()">Agregar</button>
+<button onclick="limpiarMenu()">Limpiar</button>
+</div>
+</section>
+
+<section>
+<h2>🍗 Pollería</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092"><div class="card-content"><span>1/4 Pollo</span><span>S/14</span></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1600891963935-c0c0b32c6b06"><div class="card-content"><span>1/2 Pollo</span><span>S/26</span></div></div>
+</div>
+</section>
+
+<section>
+<h2>🥩 Parrillas</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1558030006-450675393462"><div class="card-content"><span>Parrilla</span><span>S/28</span></div></div>
+</div>
+</section>
+
+<section>
+<h2>🍲 Caldos</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1547592180-85f173990554"><div class="card-content"><span>Caldo</span><span>S/12</span></div></div>
+</div>
+</section>
+
+<section>
+<h2>🍜 Chifa</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1604908812267-61c7c4e59c53"><div class="card-content"><span>Chaufa</span><span>S/14</span></div></div>
+</div>
+</section>
+
+<script>
+let index=0;const slides=document.getElementById('slides');const total=slides.children.length;
+function mover(){index=(index+1)%total;slides.style.transform='translateX(-'+(index*100)+'%)'}
+setInterval(mover,3000);
+
+const CLAVE="1234";
+function verificarClave(){if(document.getElementById('password').value===CLAVE){document.getElementById('panel-admin').style.display='block'}else{alert('Incorrecto')}}
+
+function cargar(){let data=JSON.parse(localStorage.getItem('menu'))||[];let ul=document.getElementById('menu-dia');ul.innerHTML='';data.forEach(x=>{let li=document.createElement('li');li.textContent=x;ul.appendChild(li)})}
+function agregarPlato(){let v=document.getElementById('input-menu').value;if(!v)return;let d=JSON.parse(localStorage.getItem('menu'))||[];d.push(v);localStorage.setItem('menu',JSON.stringify(d));document.getElementById('input-menu').value='';cargar()}
+function limpiarMenu(){localStorage.removeItem('menu');cargar()}
+cargar();
+</script>
+
+</body>
+</html>
